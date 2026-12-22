@@ -2,14 +2,11 @@
 """
 Django settings for DrHema project.
 
-Local development: SQLite
-Production: Render PostgreSQL
-
+Local Development: SQLite
+Hosting: Zeet
 """
 
 import os
-import dj_database_url
-
 from pathlib import Path
 
 
@@ -35,29 +32,29 @@ DEBUG = os.environ.get("DEBUG", "True").lower() in (
     "yes",
 )
 
-# Render hostname + local development hosts
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
         "ALLOWED_HOSTS",
-        "localhost,127.0.0.1,testserver"
+        "localhost,127.0.0.1"
     ).split(",")
     if host.strip()
 ]
 
-# Automatically include Render's external hostname
-RENDER_EXTERNAL_HOSTNAME = os.environ.get(
-    "RENDER_EXTERNAL_HOSTNAME"
-)
+# Zeet / Production domain
+ZEET_DOMAIN = os.environ.get("ZEET_DOMAIN", "")
 
-if RENDER_EXTERNAL_HOSTNAME:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+if ZEET_DOMAIN:
+    ALLOWED_HOSTS.append(ZEET_DOMAIN)
 
+# Wildcard support for Zeet subdomains if required
+if os.environ.get("ALLOW_ZEET_SUBDOMAINS", "False").lower() == "true":
+    ALLOWED_HOSTS.append(".zeet.co")
 
-# Prevent production from using the development secret
+# Production secret validation
 if not DEBUG and SECRET_KEY.startswith("django-insecure-local"):
     raise RuntimeError(
-        "Production SECRET_KEY must be configured in environment variables."
+        "Production SECRET_KEY must be configured."
     )
 
 
@@ -73,7 +70,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    # Custom Applications
     "home",
     "accounts",
     "appointments",
@@ -90,7 +86,6 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
 
-    # Static file serving in production
     "whitenoise.middleware.WhiteNoiseMiddleware",
 
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -150,24 +145,20 @@ WSGI_APPLICATION = "DrHema.wsgi.application"
 # DATABASE CONFIGURATION
 # ============================================================
 
-DATABASE_URL = os.environ.get("DATABASE_URL")
-
-if DATABASE_URL:
-    DATABASES = {
-        "default": dj_database_url.parse(
-            DATABASE_URL,
-            conn_max_age=600,
-            conn_health_checks=True,
-        )
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": Path(
+            os.environ.get(
+                "DATABASE_PATH",
+                str(BASE_DIR / "db.sqlite3")
+            )
+        ),
+        "OPTIONS": {
+            "timeout": 20,
+        },
     }
-else:
-    # Local development database
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
-    }
+}
 
 
 # ============================================================
@@ -215,11 +206,11 @@ STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
 
-# WhiteNoise compressed static file storage
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
+
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
@@ -232,7 +223,12 @@ STORAGES = {
 
 MEDIA_URL = "/media/"
 
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = Path(
+    os.environ.get(
+        "MEDIA_ROOT",
+        str(BASE_DIR / "media")
+    )
+)
 
 
 # ============================================================
@@ -259,10 +255,9 @@ CLINIC_EMAIL = os.environ.get(
     "akashklakash001@gmail.com"
 )
 
-# Console email backend for local development
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-
 DEFAULT_FROM_EMAIL = CLINIC_EMAIL
+
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 EMAIL_HOST = "smtp.gmail.com"
 
@@ -277,7 +272,6 @@ EMAIL_HOST_PASSWORD = os.environ.get(
     ""
 )
 
-# Enable Gmail SMTP if app password is provided
 if EMAIL_HOST_PASSWORD:
     EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 
@@ -305,7 +299,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 if not DEBUG:
 
-    # HTTPS security
     SECURE_SSL_REDIRECT = True
 
     SECURE_PROXY_SSL_HEADER = (
@@ -313,24 +306,20 @@ if not DEBUG:
         "https",
     )
 
-    # Secure session cookies
     SESSION_COOKIE_SECURE = True
 
     CSRF_COOKIE_SECURE = True
 
-    # Browser security
     SECURE_CONTENT_TYPE_NOSNIFF = True
 
     X_FRAME_OPTIONS = "DENY"
 
-    # HSTS
     SECURE_HSTS_SECONDS = 31536000
 
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
 
     SECURE_HSTS_PRELOAD = False
 
-    # Referrer security
     SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 
