@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Services{% endblock %}
+{% block content %}
+<h1>Consultation services</h1><p>Choose a service to read more or request a time.</p>
+<div class="grid">{% for s in services %}<article class="card service">{% include "icon.html" with s=s.slug %}
+<h3><a href="{% url 'services:detail' s.slug %}">{{ s.name }}</a></h3><p>{{ s.summary }}</p>
+<div class="meter" aria-hidden="true"><i style="width:{% widthratio s.duration_minutes 60 100 %}%"></i></div>
+<small>{{ s.duration_minutes }} minutes. Fee: {% if s.fee is not None %}₹{{ s.fee }}{% else %}confirmed before your visit{% endif %}</small>
+<a class="button" href="{% url 'book_appointment' %}?service={{ s.slug }}">Book appointment</a></article>{% empty %}<p>Services are being updated. Please <a href="{% url 'contact:inquiry' %}">contact us</a>.</p>{% endfor %}</div>
+{% endblock %}

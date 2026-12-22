@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ treatment.title }} | Treatments{% endblock %}
+
+{% block content %}
+<article class="detail-card">
+  <h1>{{ treatment.title }}</h1>
+  {% if treatment.category %}
+    <span class="badge">{{ treatment.category }}</span>
+  {% endif %}
+  <section>
+    <h2>Overview</h2>
+    {{ treatment.overview|linebreaks }}
+  </section>
+  {% if treatment.preparation_notes %}
+    <section>
+      <h2>Preparation Notes</h2>
+      {{ treatment.preparation_notes|linebreaks }}
+    </section>
+  {% endif %}
+  {% if treatment.recovery_notes %}
+    <section>
+      <h2>Recovery Notes</h2>
+      {{ treatment.recovery_notes|linebreaks }}
+    </section>
+  {% endif %}
+  <div class="actions">
+    <a href="{% url 'treatments:list' %}">Back to Treatments</a>
+    <a href="{% url 'contact:inquiry' %}">Request Guidance</a>
+  </div>
+</article>
+{% endblock %}

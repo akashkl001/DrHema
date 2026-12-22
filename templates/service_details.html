@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.name }} | Services{% endblock %}
+
+{% block content %}
+<article class="detail-card">
+  <h1>{{ service.name }}</h1>
+  <p class="lead">{{ service.summary }}</p>
+  <p><strong>Duration:</strong> {{ service.duration_minutes }} minutes</p>
+  {% if service.fee is not None %}
+    <p><strong>Consultation Fee:</strong> ₹{{ service.fee }}</p>
+  {% endif %}
+  <div class="detail-body">{{ service.description|linebreaks }}</div>
+  <div class="actions">
+<a class="button" href="{% url 'book_appointment' %}?service={{ service.slug }}">Book appointment</a>
+    <a href="{% url 'services:list' %}">Back to Services</a>
+    <a href="{% url 'contact:inquiry' %}">Ask a Question</a>
+  </div>
+</article>
+{% endblock %}

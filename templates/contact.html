@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Dr. Hema Clinic{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+  <h1>Contact</h1><p>Court Opposite Road, Arsikere<br>+91 96322 95798<br>akashklakash001@gmail.com</p>
+<iframe class="map" title="Map" loading="lazy" src="https://maps.google.com/maps?q=Court+Arsikere&output=embed"></iframe>
+  <form method="post" class="form-card" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="alert alert-error">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+          <div class="field-error">{{ field.errors|striptags }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit">Send Message</button>
+  </form>
+{% if can_review %}<form method="post">{% csrf_token %}<label>Your feedback<textarea name="review" maxlength="600" required></textarea></label><p>Your name and feedback may be shown publicly.</p><button class="button">Send feedback</button></form>{% endif %}
+{% for r in reviews %}<blockquote>{{ r.text }}<br><b>{{ r.name }}</b></blockquote>{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Treatments | Dr. Hema Clinic{% endblock %}
+
+{% block content %}
+<h1>Treatments &amp; Care Plans</h1>
+<div class="card-grid">
+  {% for treatment in treatments %}
+    <article class="card">
+      <h2>{{ treatment.title }}</h2>
+      {% if treatment.category %}<span class="badge">{{ treatment.category }}</span>{% endif %}
+      <p>{{ treatment.overview|truncatewords:30 }}</p>
+      <a href="{% url 'treatments:detail' treatment.slug %}">Read care guide</a>
+    </article>
+  {% empty %}
+    <p>No treatments published yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

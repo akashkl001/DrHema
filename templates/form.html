@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="panel"><h1>{{ title }}{% if not title %}Reset password{% endif %}</h1>
+{% if button or form %}<form method="post" data-slots="{% url 'available_slots' %}">{% csrf_token %}{{ form.as_p }}<p id="slot-message"></p><button class="button">{{ button }}</button></form>{% endif %}</div>
+{% endblock %}

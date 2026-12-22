@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="panel"><h1>Register</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button">Register</button></form><p><a href="{% url 'login' %}">Already registered? Log in</a></p></div>
+{% endblock %}

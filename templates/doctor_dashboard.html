@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Doctor dashboard{% endblock %}
+{% block content %}
+<h1>Doctor dashboard</h1><p>Pending {{ pending_count }} · Confirmed {{ confirmed_count }} · Completed {{ completed_count }} · Cancelled {{ cancelled_count }} · Rejected {{ rejected_count }}</p>
+<p><a href="/admin/">All patients, slots, messages and content</a></p>
+<form><input type="date" name="date" value="{{ selected_date }}"><button class="button">Filter</button></form>
+{% for a in appointments %}<article class="card"><h3>{{ a.full_name }}, {{ a.age|default:"-" }}</h3><p>{{ a.phone }} · {{ a.email }}<br>{{ a.get_service_display }} · {{ a.appointment_date }} {{ a.appointment_time }} · <b>{{ a.get_status_display }}</b><br>{{ a.message }}</p>
+{% if a.status == "pending" or a.status == "confirmed" %}<form method="post" action="{% url 'update_appointment_status' a.id %}">{% csrf_token %}
+{% if a.status == "pending" %}<button class="button" name="status" value="confirmed">Accept</button> <button class="button alt" name="status" value="rejected">Reject</button>{% else %}<button class="button" name="status" value="completed">Mark completed</button>{% endif %} <button class="button alt" name="status" value="cancelled">Cancel</button></form>
+<form method="post" action="{% url 'reschedule' a.id %}">{% csrf_token %}<input type="date" name="date" required><input type="time" name="time" required><button class="button alt">Reschedule</button></form>{% endif %}</article>{% empty %}<p>No appointments.</p>{% endfor %}
+{% endblock %}

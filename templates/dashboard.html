@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}My appointments{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user.first_name|default:user.username }}</h1><p><a href="{% url 'profile' %}">Update profile</a></p>
+{% for heading, items in groups %}<h2>{{ heading }}</h2>{% for a in items %}<article class="card"><h3>{{ a.get_service_display }}</h3><p>{{ a.appointment_date }}, {{ a.appointment_time }} · <b>{{ a.get_status_display }}</b></p>
+{% if forloop.parentloop.first %}<form method="post" action="{% url 'cancel_appointment' a.id %}">{% csrf_token %}<button class="button alt">Cancel appointment</button></form>{% endif %}</article>{% empty %}<p>None yet.</p>{% endfor %}{% endfor %}
+{% endblock %}

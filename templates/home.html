@@ -1,0 +1,1558 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Hemashree Healthcare | Holistic Wellness & Consultation{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================
+   HEMASHREE HEALTHCARE - PREMIUM DESIGN
+   ========================================= */
+
+:root {
+    --green: #244b3b;
+    --green-dark: #163729;
+    --green-light: #e7efe8;
+    --sage: #a7b9a5;
+    --gold: #c6a66b;
+    --gold-light: #ead9b5;
+    --cream: #faf8f2;
+    --white: #ffffff;
+    --text: #25362c;
+    --muted: #718075;
+    --border: #e7e8df;
+    --shadow: 0 15px 45px rgba(36, 75, 59, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.healthcare-home {
+    background: var(--cream);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", sans-serif;
+    overflow: hidden;
+}
+
+.healthcare-home h1,
+.healthcare-home h2,
+.healthcare-home h3 {
+    font-family: "Georgia", serif;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.healthcare-home a {
+    text-decoration: none;
+}
+
+.healthcare-home img {
+    max-width: 100%;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    margin: 15px 0;
+    color: var(--green-dark);
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.eyebrow {
+    color: #a17e43;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 25px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.button-primary {
+    background: var(--green);
+    color: white;
+}
+
+.button-primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-3px);
+    color: white;
+}
+
+.button-outline {
+    border: 1px solid var(--green);
+    color: var(--green);
+}
+
+.button-outline:hover {
+    background: var(--green);
+    color: white;
+}
+
+.button-gold {
+    background: var(--gold);
+    color: var(--green-dark);
+}
+
+.button-gold:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    background: linear-gradient(115deg, #f8f6ef 55%, #e7eee5 55%);
+    padding: 85px 0 100px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.hero-content {
+    animation: fadeUp .8s ease;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 5.4vw, 70px);
+    color: var(--green-dark);
+    margin: 25px 0;
+    letter-spacing: -1.5px;
+}
+
+.hero-content h1 span {
+    color: #a17e43;
+    font-style: italic;
+}
+
+.hero-content p {
+    max-width: 510px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hero-note .dot {
+    width: 10px;
+    height: 10px;
+    background: #7e9d7c;
+    border-radius: 50%;
+}
+
+.hero-image {
+    position: relative;
+    max-width: 450px;
+    margin-left: auto;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 570px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 220px 220px 15px 15px;
+    box-shadow: var(--shadow);
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: -18px -18px 18px 18px;
+    border: 1px solid var(--gold);
+    border-radius: 220px 220px 15px 15px;
+    z-index: 0;
+}
+
+.hero-image img {
+    position: relative;
+    z-index: 1;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 25px;
+    left: -35px;
+    z-index: 2;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.image-caption strong {
+    display: block;
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+.image-caption small {
+    color: var(--muted);
+    display: block;
+    margin-top: 7px;
+}
+
+/* TRUST STRIP */
+
+.trust-strip {
+    background: var(--green);
+    color: white;
+    padding: 28px 0;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.trust-icon {
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(255,255,255,.3);
+    color: var(--gold-light);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.trust-item strong {
+    display: block;
+    font-size: 14px;
+}
+
+.trust-item small {
+    color: #d1ded2;
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 490px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.about-image::after {
+    content: "";
+    position: absolute;
+    left: -20px;
+    bottom: -20px;
+    width: 120px;
+    height: 120px;
+    border-left: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    z-index: -1;
+}
+
+.about-content h2 {
+    font-size: 43px;
+    color: var(--green-dark);
+    margin: 20px 0;
+}
+
+.about-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.about-points {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0;
+}
+
+.about-points li {
+    padding: 12px 0;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+}
+
+.about-points li::before {
+    content: "✓";
+    color: #a17e43;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.qualification-note {
+    background: #f0eee4;
+    border-left: 3px solid var(--gold);
+    padding: 15px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+/* SERVICES */
+
+.services-section {
+    background: #f0f3ed;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    padding: 35px 30px;
+    border: 1px solid #e7e8df;
+    border-radius: 12px;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+    border-color: var(--gold);
+}
+
+.service-icon {
+    width: 58px;
+    height: 58px;
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    font-size: 24px;
+    color: var(--green-dark);
+    margin: 0 0 15px;
+}
+
+.service-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.service-details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px 0;
+    margin: 15px 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.service-card .button {
+    width: 100%;
+}
+
+/* BOOKING STEPS */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    text-align: center;
+    padding: 25px 20px;
+}
+
+.step-number {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 25px;
+    background: var(--green-light);
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.step-card h3 {
+    color: var(--green-dark);
+    font-size: 21px;
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* WELLNESS */
+
+.wellness-section {
+    background: white;
+}
+
+.wellness-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.wellness-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px;
+    transition: .3s;
+    color: var(--text);
+}
+
+.wellness-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.wellness-card small {
+    color: #a17e43;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.wellness-card h3 {
+    color: var(--green-dark);
+    font-size: 24px;
+    margin: 20px 0;
+}
+
+.wellness-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.read-more {
+    color: var(--green);
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* ROUTINE */
+
+.routine-section {
+    background: #f1eee4;
+}
+
+.routine-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.routine-content h2 {
+    font-size: 43px;
+    color: var(--green-dark);
+    margin: 20px 0;
+}
+
+.routine-content p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.routine-card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.routine-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.routine-list button {
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 8px;
+    text-align: left;
+    padding: 18px;
+    cursor: pointer;
+    color: var(--text);
+    transition: .2s;
+}
+
+.routine-list button:hover,
+.routine-list button[aria-pressed="true"] {
+    background: var(--green-light);
+    border-color: var(--sage);
+}
+
+.routine-list button strong {
+    color: var(--green);
+    display: inline-block;
+    min-width: 75px;
+}
+
+.routine-tip {
+    margin-top: 20px;
+    background: var(--green);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* REVIEWS */
+
+.reviews-section {
+    background: var(--cream);
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.review-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.review-stars {
+    color: var(--gold);
+    letter-spacing: 4px;
+}
+
+.review-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.review-card strong {
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: 18px;
+}
+
+/* FAQ */
+
+.faq-section {
+    background: white;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: auto;
+}
+
+.faq-list details {
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+}
+
+.faq-list summary {
+    cursor: pointer;
+    color: var(--green-dark);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.faq-list details p {
+    color: var(--muted);
+    line-height: 1.8;
+    padding-top: 15px;
+    font-size: 14px;
+}
+
+/* CTA */
+
+.contact-banner {
+    background: var(--green-dark);
+    color: white;
+    padding: 75px 0;
+    text-align: center;
+}
+
+.contact-banner h2 {
+    font-size: 45px;
+    margin: 20px 0;
+}
+
+.contact-banner p {
+    color: #d1ded2;
+    line-height: 1.8;
+}
+
+.contact-banner .button {
+    margin-top: 25px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+
+    .hero-grid,
+    .about-grid,
+    .routine-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content p {
+        margin: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-image {
+        margin: auto;
+        width: 85%;
+    }
+
+    .service-grid,
+    .wellness-grid,
+    .review-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-image {
+        max-width: 500px;
+        margin: auto;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .hero-image img {
+        height: 400px;
+    }
+
+    .image-caption {
+        left: -10px;
+        bottom: 15px;
+    }
+
+    .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .trust-item {
+        justify-content: flex-start;
+    }
+
+    .service-grid,
+    .wellness-grid,
+    .review-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        height: 380px;
+    }
+
+    .about-content h2,
+    .routine-content h2 {
+        font-size: 35px;
+    }
+
+    .contact-banner h2 {
+        font-size: 35px;
+    }
+
+    .routine-card {
+        padding: 20px;
+    }
+
+    .hero-actions .button {
+        width: 100%;
+    }
+}
+
+/* UPDATED HERO DESIGN - animated illustration, no hero portrait */
+.premium-hero {
+    position: relative; overflow: hidden; min-height: 700px;
+    background: #f8f7f1; display: flex; align-items: center;
+    padding: 75px 0; isolation: isolate;
+}
+.premium-hero * { box-sizing: border-box; }
+.hero-container {
+    width: min(1180px, 90%); margin: auto; display: grid;
+    grid-template-columns: 1fr 1fr; align-items: center;
+    gap: 60px; position: relative; z-index: 2;
+}
+.hero-bg-shape {
+    position: absolute; right: -10%; top: -20%; width: 75%; height: 150%;
+    background: linear-gradient(135deg, #e4eee5, #f1f4ed, #dfe9df);
+    clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%); z-index: -1;
+}
+.hero-orbit { position: absolute; border-radius: 50%; border: 1px solid rgba(198,166,107,.3); pointer-events: none; }
+.orbit-one { width: 500px; height: 500px; right: 8%; top: 10%; animation: rotateOrbit 35s linear infinite; }
+.orbit-two { width: 650px; height: 650px; right: 2%; top: 0; border-style: dashed; opacity: .5; animation: rotateOrbit 50s linear infinite reverse; }
+.hero-content { animation: heroEnter 1s ease both; }
+.hero-tag { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #59705c; margin-bottom: 30px; }
+.pulse-dot { width: 9px; height: 9px; background: #a58a4f; border-radius: 50%; animation: pulse 2s infinite; }
+.hero-title { font-family: Georgia, serif; font-size: clamp(55px, 7vw, 90px); line-height: .98; letter-spacing: -3px; color: #173b2c; margin: 0; font-weight: 500; }
+.hero-title span { color: #a58a4f; font-style: italic; display: inline-block; animation: goldReveal 1.2s ease both; }
+.hero-description { max-width: 480px; color: #758176; font-size: 16px; line-height: 2; margin: 30px 0; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 15px; }
+.hero-btn-primary, .hero-btn-secondary { padding: 17px 23px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; gap: 15px; font-size: 14px; font-weight: 600; transition: .35s; }
+.hero-btn-primary { background: #20523d; color: white; box-shadow: 0 8px 25px rgba(32,82,61,.15); }
+.hero-btn-primary:hover { background: #153a2a; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(32,82,61,.25); color: white; }
+.hero-btn-secondary { color: #20523d; border: 1px solid #b8c7b7; background: rgba(255,255,255,.6); }
+.hero-btn-secondary:hover { background: #20523d; color: white; transform: translateY(-5px); }
+.btn-arrow { font-size: 19px; transition: transform .3s; }
+.hero-btn-primary:hover .btn-arrow, .hero-btn-secondary:hover .btn-arrow { transform: translateX(5px); }
+.hero-bottom-note { display: flex; align-items: center; gap: 12px; margin-top: 35px; font-size: 12px; color: #788478; }
+.hero-note-icon { color: #a58a4f; font-size: 20px; }
+.hero-visual { position: relative; height: 520px; display: flex; align-items: center; justify-content: center; animation: visualEnter 1.2s ease both; }
+.visual-circle { position: relative; width: 390px; height: 390px; border-radius: 50%; background: linear-gradient(145deg, #fdfcf8, #dce8dc); box-shadow: 0 25px 70px rgba(36,75,59,.08), inset 0 0 50px rgba(255,255,255,.8); display: flex; justify-content: center; align-items: center; animation: circleFloat 6s ease-in-out infinite; }
+.visual-inner-circle { position: absolute; inset: 25px; border: 1px solid rgba(165,138,79,.4); border-radius: 50%; animation: rotateOrbit 30s linear infinite; }
+.visual-inner-circle::before, .visual-inner-circle::after { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #b59b65; }
+.visual-inner-circle::before { top: 40px; left: 50%; } .visual-inner-circle::after { bottom: 40px; right: 50%; }
+.medical-symbol { position: absolute; width: 160px; height: 160px; background: rgba(36,75,59,.045); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.cross-horizontal, .cross-vertical { position: absolute; background: rgba(36,75,59,.07); border-radius: 12px; }
+.cross-horizontal { width: 160px; height: 45px; } .cross-vertical { height: 160px; width: 45px; }
+.visual-center { position: relative; z-index: 2; text-align: center; }
+.heart-symbol { font-size: 95px; color: #a58a4f; text-shadow: 0 10px 30px rgba(165,138,79,.2); animation: heartbeat 2.5s ease-in-out infinite; }
+.center-label { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.center-label strong { font-family: Georgia, serif; font-size: 27px; color: #20523d; letter-spacing: 3px; }
+.center-label span { font-size: 10px; color: #788478; letter-spacing: 2px; }
+.floating-card { position: absolute; display: flex; align-items: center; gap: 15px; padding: 17px 22px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.8); border-radius: 12px; box-shadow: 0 15px 40px rgba(36,75,59,.1); z-index: 4; }
+.floating-card strong { display: block; font-family: Georgia, serif; font-size: 17px; color: #20523d; }
+.floating-card small { display: block; margin-top: 6px; font-size: 11px; color: #7a867b; }
+.floating-icon { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 50%; font-size: 22px; }
+.green-icon { background: #e3eee4; color: #20523d; } .gold-icon { background: #f4ead6; color: #a58a4f; }
+.card-top { top: 55px; right: -5px; animation: floatCard 5s ease-in-out infinite; }
+.card-bottom { bottom: 55px; left: -5px; animation: floatCard 6s ease-in-out infinite reverse; }
+.floating-element { position: absolute; display: grid; place-items: center; border-radius: 50%; font-size: 25px; z-index: 3; }
+.element-one { width: 55px; height: 55px; top: 30px; left: 45px; background: #20523d; color: white; animation: floatCard 4s ease-in-out infinite; }
+.element-two { width: 65px; height: 65px; right: 20px; bottom: 30px; background: #f4ead6; color: #a58a4f; animation: floatCard 5s ease-in-out infinite reverse; }
+.element-three { top: 50%; left: -20px; color: #a58a4f; animation: spin 10s linear infinite; }
+.element-four { right: 30px; top: 40%; font-size: 35px; color: #20523d; animation: floatCard 3s ease-in-out infinite; }
+.element-five { bottom: 80px; left: 50px; color: #a58a4f; animation: floatCard 4s ease-in-out infinite reverse; }
+.moving-dot { position: absolute; border-radius: 50%; background: #a58a4f; opacity: .7; }
+.dot-one { width: 8px; height: 8px; top: 10%; right: 35%; animation: particleMove 6s ease-in-out infinite; }
+.dot-two { width: 12px; height: 12px; bottom: 15%; right: 20%; animation: particleMove 8s ease-in-out infinite reverse; }
+.dot-three { width: 6px; height: 6px; left: 20%; bottom: 25%; animation: particleMove 5s ease-in-out infinite; }
+@keyframes circleFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+@keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+@keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes rotateOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes particleMove { 0%,100% { transform: translate(0,0); } 50% { transform: translate(20px,-30px); } }
+@keyframes heroEnter { from { opacity: 0; transform: translateX(-35px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes visualEnter { from { opacity: 0; transform: translateX(35px) scale(.9); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes goldReveal { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(165,138,79,.35); } 50% { box-shadow: 0 0 0 7px rgba(165,138,79,0); } }
+@media(max-width:950px) {
+    .premium-hero { padding: 70px 0; }
+    .hero-container { grid-template-columns: 1fr; text-align: center; gap: 45px; }
+    .hero-description { margin: 25px auto; }
+    .hero-buttons { justify-content: center; }
+    .hero-bottom-note { justify-content: center; }
+    .hero-visual { max-width: 550px; width: 100%; margin: auto; }
+    .hero-orbit { right: 10%; }
+}
+@media(max-width:600px) {
+    .premium-hero { padding: 55px 0; }
+    .hero-container { width: 90%; }
+    .hero-title { font-size: 57px; letter-spacing: -2px; }
+    .hero-tag { font-size: 9px; letter-spacing: 1px; }
+    .hero-description { font-size: 14px; }
+    .hero-buttons { flex-direction: column; }
+    .hero-btn-primary, .hero-btn-secondary { width: 100%; }
+    .hero-visual { height: 380px; }
+    .visual-circle { width: 270px; height: 270px; }
+    .visual-inner-circle { inset: 15px; }
+    .heart-symbol { font-size: 65px; }
+    .center-label strong { font-size: 20px; }
+    .medical-symbol { width: 110px; height: 110px; }
+    .cross-horizontal { width: 110px; height: 30px; }
+    .cross-vertical { height: 110px; width: 30px; }
+    .floating-card { padding: 12px; gap: 8px; }
+    .floating-card strong { font-size: 13px; }
+    .floating-card small { font-size: 9px; }
+    .floating-icon { width: 35px; height: 35px; font-size: 17px; }
+    .card-top { top: 15px; right: 0; }
+    .card-bottom { bottom: 10px; left: 0; }
+    .element-one { left: 5px; top: 40px; width: 40px; height: 40px; }
+    .element-two { right: 5px; bottom: 25px; width: 45px; height: 45px; }
+    .element-three { left: 0; } .element-four { right: 0; }
+    .hero-orbit { display: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .premium-hero *, .premium-hero *::before, .premium-hero *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+</style>
+
+<div class="healthcare-home">
+
+<!-- UPDATED HERO SECTION ONLY -->
+<section class="premium-hero">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-orbit orbit-one"></div>
+    <div class="hero-orbit orbit-two"></div>
+
+    <div class="hero-container">
+        <div class="hero-content">
+            <span class="hero-tag">
+                <span class="pulse-dot"></span>
+                WELCOME TO HEMASHREE HEALTHCARE
+            </span>
+
+            <h1 class="hero-title">
+                Your<br>
+                Health,<br>
+                Our<br>
+                <span>Priority.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover a thoughtful approach to wellness through
+                personalized consultation, preventive healthcare
+                information, and a healthier everyday lifestyle.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'book_appointment' %}" class="hero-btn-primary">
+                    Book an Appointment <span class="btn-arrow">→</span>
+                </a>
+                <a href="{% url 'services:list' %}" class="hero-btn-secondary">
+                    Explore Services <span class="btn-arrow">↗</span>
+                </a>
+            </div>
+
+            <div class="hero-bottom-note">
+                <span class="hero-note-icon">✦</span>
+                <span>A thoughtful journey towards healthier everyday living.</span>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="visual-circle">
+                <div class="visual-inner-circle"></div>
+                <div class="medical-symbol">
+                    <span class="cross-horizontal"></span>
+                    <span class="cross-vertical"></span>
+                </div>
+                <div class="visual-center">
+                    <div class="heart-symbol">♥</div>
+                    <div class="center-label">
+                        <strong>HEALTH</strong>
+                        <span>WELLNESS · CARE</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="floating-card card-top">
+                <div class="floating-icon green-icon">✚</div>
+                <div><strong>Healthcare</strong><small>Care &amp; Guidance</small></div>
+            </div>
+
+            <div class="floating-card card-bottom">
+                <div class="floating-icon gold-icon">♡</div>
+                <div><strong>Wellness First</strong><small>Healthy Everyday Living</small></div>
+            </div>
+
+            <div class="floating-element element-one">✚</div>
+            <div class="floating-element element-two">♡</div>
+            <div class="floating-element element-three">✧</div>
+            <div class="floating-element element-four">+</div>
+            <div class="floating-element element-five">✦</div>
+
+            <div class="moving-dot dot-one"></div>
+            <div class="moving-dot dot-two"></div>
+            <div class="moving-dot dot-three"></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- TRUST SECTION -->
+
+<section class="trust-strip">
+
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            <div class="trust-icon">♡</div>
+            <div>
+                <strong>Wellness Focused</strong>
+                <small>Everyday preventive care education</small>
+            </div>
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">✓</div>
+            <div>
+                <strong>Transparent Information</strong>
+                <small>Clear qualifications and booking status</small>
+            </div>
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">✧</div>
+            <div>
+                <strong>Responsible Guidance</strong>
+                <small>Referral to registered doctors when needed</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="section">
+
+    <div class="container about-grid">
+
+        <div class="about-image">
+
+            <img src="{% static 'images/hemashree.jpeg' %}"
+                 alt="Hemashree H.S.">
+
+        </div>
+
+        <div class="about-content">
+
+            <span class="eyebrow">A little about me</span>
+
+            <h2>
+                A journey towards<br>
+                healthier living.
+            </h2>
+
+            <p>
+                Hello, I am Hemashree H.S., an Ayurvedic college student
+                with an interest in wellness, preventive healthcare,
+                and healthy lifestyle practices.
+            </p>
+
+            <p>
+                My goal is to share educational health information,
+                encourage mindful living, and provide a convenient
+                platform for wellness-related consultations.
+            </p>
+
+            <ul class="about-points">
+                <li>Focus on wellness and preventive health education</li>
+                <li>Personalized appointment scheduling</li>
+                <li>Transparent communication and responsible guidance</li>
+            </ul>
+
+            <div class="qualification-note">
+                I am currently a student, not a registered medical doctor.
+                This website provides educational wellness information and
+                does not replace diagnosis or treatment by a qualified
+                healthcare professional.
+            </div>
+
+            <a class="button button-primary"
+               href="{% url 'about' %}">
+                Read My Profile →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+
+<section class="section services-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">Our Offerings</span>
+
+            <h2>Explore Our Services</h2>
+
+            <p>
+                Explore available wellness services and choose
+                an appointment that suits your schedule.
+            </p>
+
+        </div>
+
+        <div class="service-grid">
+
+            {% for s in featured_services %}
+
+            <article class="service-card">
+
+                <div class="service-icon">
+                    {% include "icon.html" with s=s.slug %}
+                </div>
+
+                <h3>{{ s.name }}</h3>
+
+                <p>{{ s.summary }}</p>
+
+                <div class="service-details">
+
+                    <span>◷ {{ s.duration_minutes }} minutes</span>
+
+                    <span>
+                        {% if s.fee is not None %}
+                            ₹{{ s.fee }}
+                        {% else %}
+                            Fee confirmed before visit
+                        {% endif %}
+                    </span>
+
+                </div>
+
+                <a class="button button-primary"
+                   href="{% url 'book_appointment' %}?service={{ s.slug }}">
+                    Book This Service →
+                </a>
+
+            </article>
+
+            {% empty %}
+
+            <p>
+                Services are being updated.
+                Please
+                <a href="{% url 'contact:inquiry' %}">
+                    contact us
+                </a>.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING PROCESS -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">Simple & Convenient</span>
+
+            <h2>How Booking Works</h2>
+
+            <p>
+                Your journey to a wellness consultation
+                starts with just a few simple steps.
+            </p>
+
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>Create Account</h3>
+                <p>Sign in or create your free account to get started.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>Choose a Time</h3>
+                <p>Select your service, preferred date and available slot.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>Get Confirmation</h3>
+                <p>Your appointment request will be reviewed and approved.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <h3>Track Appointment</h3>
+                <p>View your appointment status and manage bookings from your dashboard.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WELLNESS INFORMATION -->
+
+<section class="section wellness-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">Knowledge & Wellness</span>
+
+            <h2>Health & Wellness Insights</h2>
+
+            <p>
+                Explore educational information about wellness
+                and healthy lifestyle practices.
+            </p>
+
+        </div>
+
+        <div class="wellness-grid">
+
+            {% for x in featured_treatments %}
+
+            <a class="wellness-card"
+               href="{% url 'treatments:detail' x.slug %}">
+
+                <small>{{ x.category }}</small>
+
+                <h3>{{ x.title }}</h3>
+
+                <p>{{ x.overview|truncatewords:20 }}</p>
+
+                <span class="read-more">
+                    Explore Topic →
+                </span>
+
+            </a>
+
+            {% empty %}
+
+            <p>Health information is being updated.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DAILY WELLNESS ROUTINE -->
+
+<section class="section routine-section">
+
+    <div class="container routine-grid">
+
+        <div class="routine-content">
+
+            <span class="eyebrow">Mindful Everyday Living</span>
+
+            <h2>
+                Small habits.<br>
+                Healthier days.
+            </h2>
+
+            <p>
+                A balanced routine can support everyday wellbeing.
+                Explore a few simple habits for a more mindful day.
+            </p>
+
+            <p>
+                These are general wellness suggestions.
+                Individual health needs may vary.
+            </p>
+
+            <a href="{% url 'services:list' %}"
+               class="button button-primary">
+                Explore Wellness Services →
+            </a>
+
+        </div>
+
+        <div class="routine-card">
+
+            <div class="routine-list">
+
+                <button type="button"
+                        data-tip="Wake and hydrate: Rise at a regular time, drink water and get some daylight."
+                        aria-pressed="true">
+
+                    <strong>06:00 AM</strong>
+                    Morning Routine
+
+                </button>
+
+                <button type="button"
+                        data-tip="Move and eat: Gentle exercise or a walk, followed by a balanced breakfast."
+                        aria-pressed="false">
+
+                    <strong>08:00 AM</strong>
+                    Movement & Breakfast
+
+                </button>
+
+                <button type="button"
+                        data-tip="Main meal: Eat without rushing and include a variety of nutritious foods."
+                        aria-pressed="false">
+
+                    <strong>01:00 PM</strong>
+                    Mindful Lunch
+
+                </button>
+
+                <button type="button"
+                        data-tip="Unwind: Take a short walk and step away from work or study."
+                        aria-pressed="false">
+
+                    <strong>06:00 PM</strong>
+                    Evening Reset
+
+                </button>
+
+                <button type="button"
+                        data-tip="Rest: Establish a regular bedtime and aim for sufficient sleep according to your age and health needs."
+                        aria-pressed="false">
+
+                    <strong>10:00 PM</strong>
+                    Rest & Relaxation
+
+                </button>
+
+            </div>
+
+            <div class="routine-tip"
+                 id="routine-tip"
+                 aria-live="polite">
+
+                Wake and hydrate: Rise at a regular time,
+                drink water and get some daylight.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PATIENT REVIEWS -->
+
+{% if reviews %}
+
+<section class="section reviews-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">Community Feedback</span>
+
+            <h2>Experiences & Feedback</h2>
+
+            <p>
+                Feedback helps us improve communication
+                and the appointment experience.
+            </p>
+
+        </div>
+
+        <div class="review-grid">
+
+            {% for x in reviews %}
+
+            <blockquote class="review-card">
+
+                <div class="review-stars">★★★★★</div>
+
+                <p>
+                    "{{ x.text }}"
+                </p>
+
+                <strong>{{ x.name }}</strong>
+
+            </blockquote>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- FAQ -->
+
+<section class="section faq-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">Need To Know</span>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p>
+                A few important details before booking your visit.
+            </p>
+
+        </div>
+
+        <div class="faq-list">
+
+            <details>
+
+                <summary>Is Hemashree a registered doctor?</summary>
+
+                <p>
+                    No. Hemashree is currently an Ayurvedic college student.
+                    The website provides educational wellness information
+                    and is not a substitute for professional medical care.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>How can I book an appointment?</summary>
+
+                <p>
+                    Create an account, select a service, choose an available
+                    date and time, and submit your booking request.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Can I cancel my appointment?</summary>
+
+                <p>
+                    Yes. You can cancel upcoming bookings
+                    from your patient dashboard.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>What should I do in an emergency?</summary>
+
+                <p>
+                    Call 112 or go to the nearest hospital.
+                    Do not wait for an online appointment
+                    or website response.
+                </p>
+
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT CTA -->
+
+<section class="contact-banner">
+
+    <div class="container">
+
+        <span class="eyebrow" style="color:#ead9b5;">
+            We're Here To Help
+        </span>
+
+        <h2>Have a question first?</h2>
+
+        <p>
+            Get in touch for information about services,
+            appointments and wellness-related inquiries.
+        </p>
+
+        <p>
+            Court Opposite Road, Arsikere.<br>
+            +91 96322 95798
+        </p>
+
+        <a class="button button-gold"
+           href="{% url 'contact:inquiry' %}">
+            Contact Us →
+        </a>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- ROUTINE INTERACTION -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const routineButtons = document.querySelectorAll(
+        ".routine-list button"
+    );
+
+    const routineTip = document.getElementById("routine-tip");
+
+    routineButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            routineButtons.forEach(function (btn) {
+                btn.setAttribute("aria-pressed", "false");
+            });
+
+            button.setAttribute("aria-pressed", "true");
+
+            routineTip.textContent = button.dataset.tip;
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

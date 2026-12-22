@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Hemashree Healthcare{% endblock %}
+{% block content %}
+<div class="panel"><h1>Request received</h1><p>Appointment #{{ a.id }}: {{ a.get_service_display }}, {{ a.appointment_date }} at {{ a.appointment_time }}.</p><p>Status: <b>{{ a.get_status_display }}</b></p>
+<a class="button" href="{{ link }}">Send details on WhatsApp</a> <a href="{% url 'dashboard' %}">View booking status</a></div>
+{% endblock %}
