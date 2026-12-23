@@ -1,60 +1,198 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Hemashree Healthcare{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0f5c4a">
+
+    <title>
+        {% block title %}
+        Hemashree Healthcare
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
+
 </head>
+
 <body>
-  <header class="site-header">
+
+<header class="site-header">
+
     <nav class="navbar">
-      <a class="brand" href="{% url 'home' %}"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#0f5c4a" d="M16 2C6 9 4 20 16 30 28 20 26 9 16 2z"/><path stroke="#f2b01e" stroke-width="3" d="M16 10v12M10 16h12"/></svg> Hemashree Healthcare</a>
-      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false">Menu</button>
-      <ul class="nav-links" data-nav-links>
-        <li><a href="{% url 'home' %}">Home</a></li>
-        <li><a href="{% url 'about' %}">About</a></li>
-<li><a href="{% url 'book_appointment' %}">Book</a></li>
-        <li><a href="{% url 'services:list' %}">Services</a></li>
-        <li><a href="{% url 'treatments:list' %}">Treatments</a></li>
-        <li><a href="{% url 'contact:inquiry' %}">Contact</a></li>
-{% if user.is_staff %}<li><a href="{% url 'doctor_dashboard' %}">Doctor</a></li>{% endif %}
-{% if user.is_authenticated %}
-          <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
-          <li>
-            <form method="post" action="{% url 'logout' %}" class="inline-form">
-              {% csrf_token %}
-              <button type="submit">Logout</button>
-            </form>
-          </li>
-        {% else %}
-          <li><a href="{% url 'login' %}">Login</a></li>
-          <li><a href="{% url 'register' %}">Register</a></li>
-        {% endif %}
-      </ul>
+
+        <a class="brand"
+           href="{% url 'home' %}">
+
+            <svg viewBox="0 0 32 32"
+                 width="30"
+                 height="30"
+                 aria-hidden="true">
+
+                <path fill="#0f5c4a"
+                      d="M16 2C6 9 4 20 16 30 28 20 26 9 16 2z"/>
+
+                <path stroke="#f2b01e"
+                      stroke-width="3"
+                      d="M16 10v12M10 16h12"/>
+
+            </svg>
+
+            Hemashree Healthcare
+
+        </a>
+
+        <button type="button"
+                class="nav-toggle"
+                data-nav-toggle
+                aria-expanded="false"
+                aria-controls="main-navigation">
+
+            Menu
+
+        </button>
+
+        <ul class="nav-links"
+            id="main-navigation"
+            data-nav-links>
+
+            <li>
+                <a href="{% url 'home' %}">Home</a>
+            </li>
+
+            <li>
+                <a href="{% url 'about' %}">About</a>
+            </li>
+
+            <li>
+                <a href="{% url 'book_appointment' %}">Book</a>
+            </li>
+
+            <li>
+                <a href="{% url 'services:list' %}">Services</a>
+            </li>
+
+            <li>
+                <a href="{% url 'treatments:list' %}">Treatments</a>
+            </li>
+
+            <li>
+                <a href="{% url 'contact:inquiry' %}">Contact</a>
+            </li>
+
+            {% if user.is_staff %}
+
+            <li>
+                <a href="{% url 'doctor_dashboard' %}">Doctor</a>
+            </li>
+
+            {% endif %}
+
+            {% if user.is_authenticated %}
+
+            <li>
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+            </li>
+
+            <li>
+
+                <form method="post"
+                      action="{% url 'logout' %}"
+                      class="inline-form">
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            </li>
+
+            {% else %}
+
+            <li>
+                <a href="{% url 'login' %}">Login</a>
+            </li>
+
+            <li>
+                <a href="{% url 'register' %}">Register</a>
+            </li>
+
+            {% endif %}
+
+        </ul>
+
     </nav>
-  </header>
 
-  <main class="container">
+</header>
+
+<main class="container">
+
     {% if messages %}
-      <div class="messages" data-messages>
-        {% for message in messages %}
-          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-        {% endfor %}
-      </div>
-    {% endif %}
-    {% block content %}{% endblock %}
-  </main>
 
-  <footer class="site-footer">
-<p>Court Opposite Road, Arsikere · <a href="tel:+919632295798">+91 96322 95798</a> · <a href="mailto:akashklakash001@gmail.com">akashklakash001@gmail.com</a></p>
-<p><a href="https://wa.me/919632295798">WhatsApp</a></p>
-<p>Hemashree H.S. is a student. Information here is educational and does not replace a registered doctor. In an emergency call 112.</p>
-<p>&copy; {% now "Y" %} Hemashree Healthcare</p>
+    <div class="messages" data-messages>
+
+        {% for message in messages %}
+
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+<footer class="site-footer">
+
+    <p>
+        Court Opposite Road, Arsikere ·
+        <a href="tel:+919632295798">
+            +91 96322 95798
+        </a> ·
+
+        <a href="mailto:akashklakash001@gmail.com">
+            akashklakash001@gmail.com
+        </a>
+    </p>
+
+    <p>
+        <a href="https://wa.me/919632295798">
+            WhatsApp
+        </a>
+    </p>
+
+    <p>
+        Hemashree H.S. is a student.
+        Information here is educational and does not replace
+        a registered doctor. In an emergency call 112.
+    </p>
+
+    <p>
+        &copy; {% now "Y" %} Hemashree Healthcare
+    </p>
+
 </footer>
 
-  <script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+
 </body>
 </html>

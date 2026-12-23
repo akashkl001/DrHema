@@ -1,29 +1,1015 @@
+/* =========================================
+   HEMASHREE HEALTHCARE - GLOBAL DESIGN
+   RESPONSIVE UPDATE
+   ========================================= */
 
-:root{--g:#0f5c4a;--d:#0a3b30;--gold:#f2b01e;--ink:#15302a;--bg:#f4f9f7;--line:#d3e4dd}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}h2{font-size:1.9rem;margin:56px 0 18px}a{color:var(--g)}
-.navbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 5%;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.brand{display:flex;gap:8px;align-items:center;font:600 1.25rem Fraunces,Georgia,serif;text-decoration:none}.nav-links{display:flex;flex-wrap:wrap;gap:18px;align-items:center;list-style:none;margin:0;padding:0}.nav-links a{text-decoration:none}.nav-links a:hover{text-decoration:underline}.nav-links form{margin:0}.nav-toggle{display:none}
-.container{max-width:1100px;margin:auto;padding:28px}
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;background:var(--d);color:#fff;border-radius:24px;padding:48px}.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:0}.lead{font-size:1.2rem}
-.routine{margin:0;text-align:center}.dial{position:relative;width:270px;height:270px;margin:auto;border:14px solid var(--g);border-top-color:var(--gold);border-radius:50%}.dial span{position:absolute;inset:0;display:grid;place-content:center;font:600 1.3rem Fraunces,serif}
-.dial .hour{position:absolute;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--d);padding:0;margin:0}.dial .hour[aria-pressed=true]{background:var(--gold);transform:scale(1.15)}
-.h0{left:92px;top:-36px}.h1{right:-27px;top:52px}.h2{right:12px;bottom:-22px}.h3{left:12px;bottom:-22px}.h4{left:-27px;top:52px}figcaption{margin-top:36px;min-height:3.3em}
-.trust,.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;list-style:none;padding:0}.trust li{background:#fff;border-top:4px solid var(--gold);padding:16px;border-radius:8px}.trust b,.steps b{display:block}
-.steps{counter-reset:s}.steps li{counter-increment:s;border-top:3px solid var(--line);padding-top:12px}.steps li:before{content:counter(s);display:grid;place-content:center;width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;margin-bottom:8px}
-.grid,.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card,.panel,.detail-card,.form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
-.service{display:flex;flex-direction:column;transition:border-color .2s}.service:hover{border-color:var(--g)}.service .button{margin-top:auto;text-align:center}.icon{width:52px;height:52px;padding:11px;border-radius:14px;background:#e3f1ec;fill:none;stroke:var(--g);stroke-width:1.7;stroke-linecap:round}
-.meter{height:6px;background:var(--line);border-radius:6px}.meter i{display:block;height:100%;background:var(--gold);border-radius:6px}
-.topic{text-decoration:none;color:var(--ink);border-left:6px solid var(--g)}
-.split{display:flex;gap:36px;align-items:center;margin-top:48px}img{max-width:100%}.split img{width:270px;border-radius:135px 135px 16px 16px;border:6px solid #fff;outline:2px solid var(--gold)}.badge{display:inline-block;background:#fff3cf;padding:4px 12px;border-radius:20px}
-details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}
-.cta{background:var(--g);color:#fff;border-radius:20px;text-align:center;padding:12px 20px 30px;margin-top:56px}.cta h2{margin-top:20px}
-.panel{max-width:540px;margin:24px auto;border-top:6px solid var(--g)}
-.button,button{display:inline-block;background:var(--g);color:#fff;border:2px solid var(--g);border-radius:30px;padding:9px 20px;margin:4px 0;font:600 1rem Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}.button:hover{filter:brightness(1.12)}
-.button.gold{background:var(--gold);border-color:var(--gold);color:var(--d)}.button.alt{background:#fff;color:var(--g)}.button.light{background:transparent;border-color:#fff;color:#fff}
-input,select,textarea{display:block;width:100%;padding:10px;border:1px solid #9fbdb1;border-radius:8px;font:inherit;background:#fff}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.alert{padding:12px;background:#fff3cf;border-radius:8px;margin-bottom:10px}.errorlist,.field-error{color:#a32020}
-blockquote{margin:0;background:#fff;border-left:4px solid var(--gold);padding:16px;border-radius:8px}.map{width:100%;height:280px;border:0;border-radius:16px}
-.site-footer{background:var(--d);color:#e6f0ec;padding:32px 5%;margin-top:40px;text-align:center}.site-footer a{color:var(--gold)}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:28px 36px}.split{flex-direction:column}.nav-toggle{display:block}.nav-links{display:none;width:100%}.nav-links.is-open{display:flex;flex-direction:column}.dial{transform:scale(.88)}}
+:root {
+    --g: #0f5c4a;
+    --d: #0a3b30;
+    --gold: #f2b01e;
+    --ink: #15302a;
+    --bg: #f4f9f7;
+    --line: #d3e4dd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    width: 100%;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    font: 16px/1.65 Figtree, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Fraunces, Georgia, serif;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.9rem;
+    margin: 56px 0 18px;
+}
+
+a {
+    color: var(--g);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+.button {
+    cursor: pointer;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.site-header {
+    width: 100%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    padding: 12px 5%;
+
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    font: 600 1.25rem Fraunces, Georgia, serif;
+    text-decoration: none;
+
+    flex-shrink: 0;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.nav-links form {
+    margin: 0;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+/* =========================================
+   CONTAINER
+   ========================================= */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 28px;
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+
+    gap: 30px;
+    align-items: center;
+
+    background: var(--d);
+    color: #fff;
+
+    border-radius: 24px;
+    padding: 48px;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    margin: 0;
+}
+
+.lead {
+    font-size: 1.2rem;
+}
+
+/* =========================================
+   ROUTINE DIAL
+   ========================================= */
+
+.routine {
+    margin: 0;
+    text-align: center;
+}
+
+.dial {
+    position: relative;
+
+    width: 270px;
+    height: 270px;
+
+    margin: auto;
+
+    border: 14px solid var(--g);
+    border-top-color: var(--gold);
+
+    border-radius: 50%;
+}
+
+.dial span {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-content: center;
+
+    font: 600 1.3rem Fraunces, serif;
+}
+
+.dial .hour {
+    position: absolute;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    background: #fff;
+    color: var(--d);
+
+    padding: 0;
+    margin: 0;
+}
+
+.dial .hour[aria-pressed="true"] {
+    background: var(--gold);
+    transform: scale(1.15);
+}
+
+.h0 {
+    left: 92px;
+    top: -36px;
+}
+
+.h1 {
+    right: -27px;
+    top: 52px;
+}
+
+.h2 {
+    right: 12px;
+    bottom: -22px;
+}
+
+.h3 {
+    left: 12px;
+    bottom: -22px;
+}
+
+.h4 {
+    left: -27px;
+    top: 52px;
+}
+
+figcaption {
+    margin-top: 36px;
+    min-height: 3.3em;
+}
+
+/* =========================================
+   TRUST / STEPS
+   ========================================= */
+
+.trust,
+.steps {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 16px;
+
+    list-style: none;
+    padding: 0;
+}
+
+.trust li {
+    background: #fff;
+    border-top: 4px solid var(--gold);
+
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.trust b,
+.steps b {
+    display: block;
+}
+
+.steps {
+    counter-reset: s;
+}
+
+.steps li {
+    counter-increment: s;
+
+    border-top: 3px solid var(--line);
+    padding-top: 12px;
+}
+
+.steps li:before {
+    content: counter(s);
+
+    display: grid;
+    place-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: var(--g);
+    color: #fff;
+
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   CARDS
+   ========================================= */
+
+.grid,
+.card-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 18px;
+}
+
+.card,
+.panel,
+.detail-card,
+.form-card {
+    background: #fff;
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.service {
+    display: flex;
+    flex-direction: column;
+
+    transition: border-color 0.2s;
+}
+
+.service:hover {
+    border-color: var(--g);
+}
+
+.service .button {
+    margin-top: auto;
+    text-align: center;
+}
+
+.icon {
+    width: 52px;
+    height: 52px;
+
+    padding: 11px;
+
+    border-radius: 14px;
+
+    background: #e3f1ec;
+
+    fill: none;
+    stroke: var(--g);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+.meter {
+    height: 6px;
+    background: var(--line);
+    border-radius: 6px;
+}
+
+.meter i {
+    display: block;
+    height: 100%;
+
+    background: var(--gold);
+    border-radius: 6px;
+}
+
+.topic {
+    text-decoration: none;
+    color: var(--ink);
+
+    border-left: 6px solid var(--g);
+}
+
+/* =========================================
+   SPLIT SECTION
+   ========================================= */
+
+.split {
+    display: flex;
+    gap: 36px;
+
+    align-items: center;
+
+    margin-top: 48px;
+}
+
+.split img {
+    width: 270px;
+
+    border-radius: 135px 135px 16px 16px;
+
+    border: 6px solid #fff;
+    outline: 2px solid var(--gold);
+}
+
+.badge {
+    display: inline-block;
+
+    background: #fff3cf;
+
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* =========================================
+   DETAILS
+   ========================================= */
+
+details {
+    background: #fff;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* =========================================
+   CTA
+   ========================================= */
+
+.cta {
+    background: var(--g);
+    color: #fff;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    padding: 12px 20px 30px;
+
+    margin-top: 56px;
+}
+
+.cta h2 {
+    margin-top: 20px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.button,
+button {
+    display: inline-block;
+
+    background: var(--g);
+    color: #fff;
+
+    border: 2px solid var(--g);
+    border-radius: 30px;
+
+    padding: 9px 20px;
+    margin: 4px 0;
+
+    font: 600 1rem Figtree, system-ui, sans-serif;
+
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    filter: brightness(1.12);
+}
+
+.button.gold {
+    background: var(--gold);
+    border-color: var(--gold);
+
+    color: var(--d);
+}
+
+.button.alt {
+    background: #fff;
+    color: var(--g);
+}
+
+.button.light {
+    background: transparent;
+
+    border-color: #fff;
+    color: #fff;
+}
+
+/* =========================================
+   FORMS
+   ========================================= */
+
+input,
+select,
+textarea {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #9fbdb1;
+    border-radius: 8px;
+
+    background: #fff;
+}
+
+textarea {
+    resize: vertical;
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.alert {
+    padding: 12px;
+
+    background: #fff3cf;
+
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.errorlist,
+.field-error {
+    color: #a32020;
+}
+
+/* =========================================
+   BLOCKQUOTE / MAP
+   ========================================= */
+
+blockquote {
+    margin: 0;
+
+    background: #fff;
+
+    border-left: 4px solid var(--gold);
+
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.map {
+    width: 100%;
+    height: 280px;
+
+    border: 0;
+    border-radius: 16px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.site-footer {
+    background: var(--d);
+    color: #e6f0ec;
+
+    padding: 32px 5%;
+
+    margin-top: 40px;
+
+    text-align: center;
+}
+
+.site-footer a {
+    color: var(--gold);
+}
+
+.site-footer p {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 950px) {
+
+    .container {
+        padding: 24px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 32px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 6vw, 3.2rem);
+    }
+
+    .split {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+   ========================================= */
+
+@media (max-width: 760px) {
+
+    .navbar {
+        padding: 14px 5%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 1.05rem;
+
+        max-width: 75%;
+
+        white-space: normal;
+    }
+
+    .brand svg {
+        flex-shrink: 0;
+    }
+
+    .nav-toggle {
+        display: block;
+
+        padding: 8px 15px;
+
+        border-radius: 8px;
+
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        display: none;
+
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        padding: 10px 0 0;
+
+        border-top: 1px solid var(--line);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+
+        padding: 10px 5px;
+    }
+
+    .nav-links button {
+        width: 100%;
+    }
+
+    .nav-links form {
+        width: 100%;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 28px 22px;
+        border-radius: 16px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .lead {
+        font-size: 1rem;
+    }
+
+    .grid,
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .split {
+        gap: 24px;
+    }
+
+    .split img {
+        max-width: 100%;
+    }
+
+    .dial {
+        transform: scale(0.85);
+    }
+
+    .cta {
+        padding: 20px;
+    }
+
+    .site-footer {
+        padding: 28px 18px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .container {
+        padding: 14px;
+    }
+
+    h2 {
+        font-size: 1.55rem;
+        margin: 35px 0 15px;
+    }
+
+    .navbar {
+        padding: 12px 4%;
+    }
+
+    .brand {
+        font-size: 0.95rem;
+    }
+
+    .hero {
+        padding: 24px 18px;
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .hero .button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .card,
+    .panel,
+    .detail-card,
+    .form-card {
+        padding: 18px;
+    }
+
+    .button {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .site-footer {
+        font-size: 13px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    .brand {
+        font-size: 0.85rem;
+    }
+
+    .nav-toggle {
+        padding: 7px 10px;
+        font-size: 0.9rem;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .hero {
+        padding: 20px 14px;
+    }
+
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .dial {
+        transform: scale(0.75);
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================
+   FINAL MOBILE RESPONSIVE OVERRIDES
+   ========================================= */
+
+.healthcare-home {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.healthcare-home *,
+.healthcare-home *::before,
+.healthcare-home *::after {
+    box-sizing: border-box;
+}
+
+.healthcare-home img {
+    max-width: 100%;
+    height: auto;
+}
+
+.healthcare-home .hero-container,
+.healthcare-home .container {
+    width: min(1180px, 90%);
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.healthcare-home .hero-title {
+    font-size: clamp(42px, 7vw, 90px);
+    letter-spacing: clamp(-3px, -0.2vw, -1px);
+    overflow-wrap: anywhere;
+}
+
+.healthcare-home .hero-visual {
+    width: 100%;
+    max-width: 550px;
+    min-width: 0;
+    margin: auto;
+}
+
+.healthcare-home .visual-circle {
+    max-width: 100%;
+}
+
+.healthcare-home .floating-card {
+    max-width: 90%;
+}
+
+.healthcare-home .hero-buttons {
+    max-width: 100%;
+}
+
+.healthcare-home .hero-buttons a {
+    max-width: 100%;
+}
+
+.healthcare-home .service-card,
+.healthcare-home .wellness-card,
+.healthcare-home .review-card,
+.healthcare-home .step-card {
+    min-width: 0;
+}
+
+.healthcare-home p,
+.healthcare-home h1,
+.healthcare-home h2,
+.healthcare-home h3 {
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+
+    .healthcare-home .hero-container {
+        width: 92%;
+        gap: 30px;
+    }
+
+    .healthcare-home .hero-title {
+        font-size: clamp(40px, 12vw, 57px);
+        letter-spacing: -1.5px;
+    }
+
+    .healthcare-home .hero-tag {
+        line-height: 1.7;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .healthcare-home .hero-description {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .healthcare-home .hero-visual {
+        height: 350px;
+        overflow: visible;
+    }
+
+    .healthcare-home .visual-circle {
+        width: min(270px, 75vw);
+        height: min(270px, 75vw);
+    }
+
+    .healthcare-home .floating-card {
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .healthcare-home .floating-card strong {
+        font-size: 12px;
+    }
+
+    .healthcare-home .floating-card small {
+        font-size: 9px;
+    }
+
+    .healthcare-home .card-top {
+        right: 0;
+    }
+
+    .healthcare-home .card-bottom {
+        left: 0;
+    }
+
+    .healthcare-home .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .healthcare-home .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .healthcare-home .about-content h2,
+    .healthcare-home .routine-content h2 {
+        font-size: 32px;
+    }
+
+    .healthcare-home .contact-banner h2 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .healthcare-home .hero-visual {
+        height: 310px;
+    }
+
+    .healthcare-home .visual-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .healthcare-home .heart-symbol {
+        font-size: 55px;
+    }
+
+    .healthcare-home .center-label strong {
+        font-size: 17px;
+    }
+
+    .healthcare-home .floating-card {
+        max-width: 85%;
+    }
+
+}
