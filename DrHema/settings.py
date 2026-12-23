@@ -1,13 +1,14 @@
-
 """
 Django settings for DrHema project.
 
 Local Development: SQLite
-Hosting: Zeet
+Hosting: Render (or Koyeb) with PostgreSQL
 """
 
 import os
 from pathlib import Path
+
+import dj_database_url
 
 
 # ============================================================
@@ -41,15 +42,15 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-# Zeet / Production domain
-ZEET_DOMAIN = os.environ.get("ZEET_DOMAIN", "")
+# The host sets one of these to your public domain
+PUBLIC_DOMAIN = (
+    os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+    or os.environ.get("KOYEB_PUBLIC_DOMAIN")
+    or ""
+).strip()
 
-if ZEET_DOMAIN:
-    ALLOWED_HOSTS.append(ZEET_DOMAIN)
-
-# Wildcard support for Zeet subdomains if required
-if os.environ.get("ALLOW_ZEET_SUBDOMAINS", "False").lower() == "true":
-    ALLOWED_HOSTS.append(".zeet.co")
+if PUBLIC_DOMAIN:
+    ALLOWED_HOSTS.append(PUBLIC_DOMAIN)
 
 # Production secret validation
 if not DEBUG and SECRET_KEY.startswith("django-insecure-local"):
@@ -63,6 +64,7 @@ if not DEBUG and SECRET_KEY.startswith("django-insecure-local"):
 # ============================================================
 
 INSTALLED_APPS = [
+    "whitenoise.runserver_nostatic",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -145,19 +147,13 @@ WSGI_APPLICATION = "DrHema.wsgi.application"
 # DATABASE CONFIGURATION
 # ============================================================
 
+# Uses DATABASE_URL (PostgreSQL) online, and db.sqlite3 on your computer
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": Path(
-            os.environ.get(
-                "DATABASE_PATH",
-                str(BASE_DIR / "db.sqlite3")
-            )
-        ),
-        "OPTIONS": {
-            "timeout": 20,
-        },
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
 
 
@@ -299,7 +295,11 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 if not DEBUG:
 
-    SECURE_SSL_REDIRECT = True
+    SECURE_SSL_REDIRECT = os.environ.get("SECURE_SSL_REDIRECT", "True").lower() in (
+        "true",
+        "1",
+        "yes",
+    )
 
     SECURE_PROXY_SSL_HEADER = (
         "HTTP_X_FORWARDED_PROTO",
@@ -335,3 +335,6 @@ CSRF_TRUSTED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+
+if PUBLIC_DOMAIN:
+    CSRF_TRUSTED_ORIGINS.append(f"https://{PUBLIC_DOMAIN}")
